@@ -50,7 +50,7 @@ echo ""
 ########################################################################
 STATE_FILE="/root/.unopim-setup.state"
 DOMAIN="" APP_DIR="" DEPLOY_USER="" DB_NAME="" DB_USER=""
-DB_PASS="" DB_ROOT_PASS="" SSL_EMAIL="" ADMIN_NAME="" ADMIN_PASS="" INSTALL_DAM="" INSTALL_SHOPIFY=""
+DB_PASS="" DB_ROOT_PASS="" SSL_EMAIL="" ADMIN_NAME="" ADMIN_PASS="" INSTALL_DAM=""
 
 if [[ -f "$STATE_FILE" ]]; then
     warn "Previous state found at $STATE_FILE"
@@ -101,7 +101,6 @@ default SSL_EMAIL    "Enter email for SSL certificate [admin@${DOMAIN}]: " "admi
 default ADMIN_NAME   "Enter admin full name [Admin]: " "Admin"
 require ADMIN_PASS   "Enter admin login password (also used for admin account): " 1
 default INSTALL_DAM      "Install UnoPim DAM extension? (y/n) [n]: " "n"
-default INSTALL_SHOPIFY  "Install Shopify Connector extension? (y/n) [n]: " "n"
 
 # Persist state — passwords cached only with explicit opt-in
 warn "State cache stores inputs at $STATE_FILE (root-only, chmod 600)."
@@ -121,7 +120,6 @@ chmod 600 "$STATE_FILE"
     echo "DB_USER=$(printf '%q' "$DB_USER")"
     echo "SSL_EMAIL=$(printf '%q' "$SSL_EMAIL")"
     echo "INSTALL_DAM=$(printf '%q' "$INSTALL_DAM")"
-    echo "INSTALL_SHOPIFY=$(printf '%q' "$INSTALL_SHOPIFY")"
     if [[ "${CACHE_PASS,,}" == "y" ]]; then
         echo "DB_PASS=$(printf '%q' "$DB_PASS")"
         echo "DB_ROOT_PASS=$(printf '%q' "$DB_ROOT_PASS")"
@@ -142,7 +140,6 @@ echo "  DB Name      : $DB_NAME"
 echo "  DB User      : $DB_USER"
 echo "  SSL Email    : $SSL_EMAIL"
 echo "  DAM          : $INSTALL_DAM"
-echo "  Shopify      : $INSTALL_SHOPIFY"
 echo "============================================="
 echo ""
 ask "Press Enter to start installation or Ctrl+C to abort..."
@@ -510,13 +507,6 @@ if [[ "${INSTALL_DAM,,}" == "y" ]]; then
     log "DAM installed"
 fi
 
-if [[ "${INSTALL_SHOPIFY,,}" == "y" ]]; then
-    log "Installing Shopify Connector..."
-    sudo -u "$DEPLOY_USER" composer require unopim/shopify-connector --no-interaction 2>&1 | tail -3
-    sudo -u "$DEPLOY_USER" php artisan shopify-package:install
-    sudo -u "$DEPLOY_USER" php artisan optimize:clear
-    log "Shopify Connector installed"
-fi
 
 ########################################################################
 # 20. PERMISSIONS

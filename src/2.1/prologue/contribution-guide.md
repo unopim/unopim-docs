@@ -19,7 +19,6 @@ You can contribute to the following projects:
 - [UnoPim](https://github.com/unopim/unopim)
 - [UnoPim docs](https://github.com/unopim/unopim-docs)
 - [UnoPim-Bagisto Connector](https://github.com/unopim/bagisto-connector)
-- [UnoPim Shopify Connector](https://github.com/unopim/shopify-connector)
 - [UnoPim Digital Asset Management (DAM)](https://github.com/unopim/unopim-digital-asset-management)
 
 
