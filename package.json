@@ -6,5 +6,10 @@
     "docs:dev": "vitepress dev",
     "docs:build": "vitepress build",
     "docs:preview": "vitepress preview"
+  },
+  "overrides": {
+    "vitepress": {
+      "vite": "~6.4.6"
+    }
   }
 }
